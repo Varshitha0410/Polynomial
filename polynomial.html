@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polynomial Constant</title>
+</head>
+<body>
+    <h1>Check the Browser Console for the Output</h1>
+    <script>
+        
+        const rootsJson = `{
+         
+    "keys": {
+        "n": 4,
+        "k": 3
+    },
+    "1": {
+        "base": "10",
+        "value": "4"
+    },
+    "2": {
+        "base": "2",
+        "value": "111"
+    },
+    "3": {
+        "base": "10",
+        "value": "12"
+    },
+    "6": {
+        "base": "4",
+        "value": "213"
+    }
+
+        }`;
+
+        const jsonData = JSON.parse(rootsJson);
+
+        function extractRoots(data) {
+          const roots = [];
+          for (const key in data) {
+            if (key !== 'keys') {
+              const base = parseInt(data[key].base);
+              const value = data[key].value;
+              const root = parseInt(value, base);
+              if (!isNaN(root)) {
+                roots.push(root);
+              }
+            }
+          }
+          return roots;
+        }
+
+        function findConstantBySubstitution(roots, leadingCoefficient = 1) {
+          let constantC = leadingCoefficient;
+          for (let i = 0; i < roots.length; i++) {
+            constantC *= -roots[i];
+          }
+          return constantC;
+        }
+
+        const roots = extractRoots(jsonData);
+        const c = findConstantBySubstitution(roots, 1);
+
+        console.log(`The constant 'c' is: ${c}`);
+
+    </script>
+</body>
+</html>
